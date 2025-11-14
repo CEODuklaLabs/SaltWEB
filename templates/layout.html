@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Nastavení P1–P6{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; max-width: 800px; }
+        th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+        th { background: #f0f0f0; }
+        a.btn, button.btn {
+            display: inline-block;
+            padding: 6px 10px;
+            margin: 2px 0;
+            background: #eee;
+            border: 1px solid #aaa;
+            text-decoration: none;
+            color: #000;
+            cursor: pointer;
+        }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        .top-links {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Nastavení P1–P6</h1>
+    <div class="top-links">
+        <a class="btn" href="{{ url_for('index') }}">Domů</a>
+        <a class="btn" href="{{ url_for('logs') }}">Log změn</a>
+    </div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

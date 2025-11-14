@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}Log změn{% endblock %}
+
+{% block content %}
+<h2>Log změn</h2>
+
+{% if logs %}
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Profil</th>
+        <th>Starý heating</th>
+        <th>Starý cooling</th>
+        <th>Nový heating</th>
+        <th>Nový cooling</th>
+        <th>Čas změny</th>
+    </tr>
+    {% for l in logs %}
+    <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.profile_name }}</td>
+        <td>{{ l.old_heating }}</td>
+        <td>{{ l.old_cooling }}</td>
+        <td>{{ l.new_heating }}</td>
+        <td>{{ l.new_cooling }}</td>
+        <td>{{ l.changed_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Zatím žádné změny.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}Nastavení P1–P6{% endblock %}
+
+{% block content %}
+<table>
+    <tr>
+        <th>Profil</th>
+        <th>Heating (čas)</th>
+        <th>Cooling (čas)</th>
+        <th>Akce</th>
+    </tr>
+    {% for r in recipes %}
+    <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.heating }}</td>
+        <td>{{ r.cooling }}</td>
+        <td>
+            <a class="btn" href="{{ url_for('edit_recipe', profile_name=r.name) }}">
+                Upravit
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

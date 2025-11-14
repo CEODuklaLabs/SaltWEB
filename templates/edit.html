@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Upravit {{ r.name }}{% endblock %}
+
+{% block content %}
+<h2>Upravit {{ r.name }}</h2>
+
+<form method="post">
+    <label>Heating (čas – např. sekundy):</label>
+    <input type="number" name="heating" min="0" value="{{ r.heating }}" required>
+
+    <label>Cooling (čas – např. sekundy):</label>
+    <input type="number" name="cooling" min="0" value="{{ r.cooling }}" required>
+
+    <br><br>
+    <button class="btn" type="submit">Uložit</button>
+    <a class="btn" href="{{ url_for('index') }}">Zpět</a>
+</form>
+{% endblock %}
